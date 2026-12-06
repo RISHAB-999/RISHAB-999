@@ -37,12 +37,7 @@
   </a>
 </p>
 
+<!-- Contact panel: one frame cut into 4 images so each channel is a real link. Keep it on ONE line (no spaces) so the pieces join seamlessly. -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect.svg" width="100%" alt="Let's talk about the next build" />
-</p>
-
-<p align="center">
-  <a href="mailto:rishabn090@gmail.com"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-email.svg" width="32%" alt="Email: rishabn090@gmail.com" /></a>
-  <a href="https://rishab-folio.runs-on.dev/"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-portfolio.svg" width="32%" alt="Portfolio: rishab-folio.runs-on.dev" /></a>
-  <a href="https://www.linkedin.com/in/rishabnegi30"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-linkedin.svg" width="32%" alt="LinkedIn: in/rishabnegi30" /></a>
+<img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect.svg" width="99%" align="top" alt="Let's talk about the next build" /><br><a href="mailto:rishabn090@gmail.com"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-email.svg" width="33%" align="top" alt="Email: rishabn090@gmail.com" /></a><a href="https://rishab-folio.runs-on.dev/"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-portfolio.svg" width="33%" align="top" alt="Portfolio: rishab-folio.runs-on.dev" /></a><a href="https://www.linkedin.com/in/rishabnegi30"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-linkedin.svg" width="33%" align="top" alt="LinkedIn: in/rishabnegi30" /></a>
 </p>
