@@ -4,7 +4,7 @@
 //   contribution-shooter.svg your real contribution calendar as a target field
 //   language-stack.svg       languages measured from the code in your repos
 //   projects.svg / .json     featured repos with live description, stars, forks, last push (shuffled)
-//   connect.svg              contact module
+//   connect*.svg             contact header + one clickable tile per channel
 //   portrait.svg             random portrait
 //
 // Usage: GITHUB_TOKEN=... node scripts/generate.js
@@ -15,7 +15,7 @@ import { renderShooter } from '../lib/shooter.js';
 import { computeLanguages, renderLanguages } from '../lib/languages.js';
 import { PROJECTS, mergeLive, shuffle, renderProjects } from '../lib/projects.js';
 import { computeStats, renderStats } from '../lib/stats.js';
-import { renderConnect } from '../lib/connect.js';
+import { CHANNELS, renderConnect, renderChannel } from '../lib/connect.js';
 import { stamp } from '../lib/theme.js';
 
 const USER = process.env.GH_USER || 'RISHAB-999';
@@ -77,6 +77,7 @@ const live = mergeLive(PROJECTS, publicRepos);
 await writeFile('dist/projects.json', JSON.stringify(live, null, 2));
 await writeFile('dist/projects.svg', renderProjects(shuffle(live), { user: USER, sync }));
 await writeFile('dist/connect.svg', renderConnect({ sync }));
+for (const [i, ch] of CHANNELS.entries()) await writeFile(`dist/${ch.file}`, renderChannel(ch, i));
 
 const portraits = (await readdir('portraits')).filter((f) => /^portrait-\d+\.svg$/.test(f));
 if (portraits.length) {

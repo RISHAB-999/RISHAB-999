@@ -8,7 +8,7 @@
     contribution-shooter.svg your real contribution calendar — an interceptor locks on and clears every commit
     language-stack.svg       languages measured from the code in your repos
     projects.svg             featured repos with live description / stars / last push, shuffled
-    connect.svg              contact module
+    connect*.svg             contact header + one clickable tile per channel (email / portfolio / LinkedIn)
 
   Optional, after deploying this repo to Vercel (exact time + reshuffle on EVERY refresh):
     hero.svg     → https://YOUR-VERCEL-APP.vercel.app/api/hero
@@ -38,11 +38,11 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect.svg" width="100%" alt="Let's talk about the next build — email, portfolio and LinkedIn" />
+  <img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect.svg" width="100%" alt="Let's talk about the next build" />
 </p>
 
 <p align="center">
-  <a href="mailto:rishabn090@gmail.com"><b>Email</b></a> ·
-  <a href="https://rishab-folio.runs-on.dev/"><b>Portfolio</b></a> ·
-  <a href="https://www.linkedin.com/in/rishabnegi30"><b>LinkedIn</b></a>
+  <a href="mailto:rishabn090@gmail.com"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-email.svg" width="32%" alt="Email: rishabn090@gmail.com" /></a>
+  <a href="https://rishab-folio.runs-on.dev/"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-portfolio.svg" width="32%" alt="Portfolio: rishab-folio.runs-on.dev" /></a>
+  <a href="https://www.linkedin.com/in/rishabnegi30"><img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/connect-linkedin.svg" width="32%" alt="LinkedIn: in/rishabnegi30" /></a>
 </p>
