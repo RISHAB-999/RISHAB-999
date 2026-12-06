@@ -1,0 +1,11 @@
+{
+  "name": "rishab-999-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

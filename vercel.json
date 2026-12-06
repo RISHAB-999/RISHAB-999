@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/portrait.js": { "includeFiles": "portraits/**" },
+    "api/hero.js": { "includeFiles": "portraits/**" }
+  }
+}
