@@ -33,7 +33,7 @@ const QUERY = `query($login: String!) {
       restrictedContributionsCount
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { contributionCount date weekday } }
+        weeks { contributionDays { contributionCount contributionLevel date weekday } }
       }
     }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false${PRIVATE ? '' : ', privacy: PUBLIC'}, orderBy: { field: PUSHED_AT, direction: DESC }) {
