@@ -21,7 +21,7 @@
 -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/hero.svg?v={{V}}" width="100%" alt="Rishab Negi — Frontend & Full-Stack Engineer. Building useful software and sharing the work in public." />
+  <img src="https://raw.githubusercontent.com/RISHAB-999/RISHAB-999/output/hero.svg?v={{V}}" width="100%" alt="Rishab Negi — Frontend & Full-Stack Engineer. Hey, I'm Rishab — I turn messy ideas into apps that feel simple. Based in Delhi, usually mid-build." />
 </p>
 
 <p align="center">
