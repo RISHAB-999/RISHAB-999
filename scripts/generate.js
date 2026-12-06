@@ -12,7 +12,7 @@
 import { mkdir, writeFile, readdir, copyFile, readFile } from 'node:fs/promises';
 import { renderHero } from '../lib/hero.js';
 import { renderShooter } from '../lib/shooter.js';
-import { computeLanguages, renderLanguages } from '../lib/languages.js';
+import { computeLanguages, renderLanguages, renderLanguagesTop, renderLanguageCell, langPct, langSize } from '../lib/languages.js';
 import { PROJECTS, mergeLive, shuffle, renderProjects, renderProjectsTop, renderProjectCard } from '../lib/projects.js';
 import { computeStats, renderStats } from '../lib/stats.js';
 import { CHANNELS, renderConnect, renderChannel } from '../lib/connect.js';
@@ -71,7 +71,11 @@ await mkdir('dist', { recursive: true });
 const stats = computeStats(user, publicRepos);
 await writeFile('dist/stats.svg', renderStats(stats, { sync }));
 await writeFile('dist/contribution-shooter.svg', renderShooter(user.contributionsCollection.contributionCalendar, { sync }));
-await writeFile('dist/language-stack.svg', renderLanguages(computeLanguages(repos), { repoCount: repos.length, sync }));
+const langs = computeLanguages(repos);
+await writeFile('dist/language-stack-full.svg', renderLanguages(langs, { repoCount: repos.length, sync })); // single-image version
+await writeFile('dist/language-stack.svg', renderLanguagesTop(langs, { repoCount: repos.length, sync }));
+const langSlots = langs.length % 2 ? [...langs, null] : langs; // pad to an even count so the frame closes
+for (const [i, l] of langSlots.entries()) await writeFile(`dist/lang-${i + 1}.svg`, renderLanguageCell(l, i, langSlots.length));
 
 const live = mergeLive(PROJECTS, publicRepos);
 await writeFile('dist/projects.json', JSON.stringify(live, null, 2));
@@ -97,14 +101,27 @@ const attr = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').rep
 const rows = [];
 for (let i = 0; i < order.length; i += 2) {
   rows.push(order.slice(i, i + 2).map((p, k) =>
-    `<a href="https://github.com/${USER}/${p.repo}"><img src="${RAW}/project-${i + k + 1}.svg?v=${V}" width="49.5%" align="top" alt="${attr(`${p.repo} — ${p.desc}`)}" /></a>`).join(''));
+    `<a href="https://github.com/${USER}/${p.repo}" title="${attr(`${p.repo} — ${p.desc}${p.lang ? ` · ${p.lang}` : ''} · click to open the repo`)}"><img src="${RAW}/project-${i + k + 1}.svg?v=${V}" width="49.5%" align="top" alt="${attr(`${p.repo} — ${p.desc}`)}" title="${attr(`${p.repo} — ${p.desc}${p.lang ? ` · ${p.lang}` : ''} · click to open the repo`)}" /></a>`).join(''));
 }
 const projectsBlock = `<!-- Featured projects: header + one linked card per image, reshuffled on every run. Keep each row on ONE line. -->
 <p align="center">
 <a href="https://github.com/${USER}?tab=repositories"><img src="${RAW}/projects.svg?v=${V}" width="99%" align="top" alt="Featured projects" /></a><br>${rows.join('<br>')}
 </p>`;
+const lrows = [];
+for (let i = 0; i < langSlots.length; i += 2) {
+  lrows.push(langSlots.slice(i, i + 2).map((l, k) => {
+    const img = (t) => `<img src="${RAW}/lang-${i + k + 1}.svg?v=${V}" width="49.5%" align="top" alt="${attr(l ? `${l.name} ${langPct(l)}%` : '')}"${t ? ` title="${attr(t)}"` : ''} />`;
+    if (!l) return img('');
+    const tip = `${l.name} — ${langPct(l)}% of my code · ${langSize(l.size)} across ${l.repos} repo${l.repos > 1 ? 's' : ''} · click to see them`;
+    return `<a href="https://github.com/${USER}?tab=repositories&amp;language=${encodeURIComponent(l.name.toLowerCase())}" title="${attr(tip)}">${img(tip)}</a>`;
+  }).join(''));
+}
+const languagesBlock = `<!-- Language stack: header + one piece per language (hover = details, click = repos in that language). Keep rows on ONE line. -->
+<p align="center">
+<img src="${RAW}/language-stack.svg?v=${V}" width="99%" align="top" alt="Language stack measured from the code in my repositories" title="Language stack — measured from the bytes of code in my repos, updated every 30 minutes" /><br>${lrows.join('<br>')}
+</p>`;
 const tpl = await readFile('README.tpl.md', 'utf8');
-await writeFile('README.md', tpl.replaceAll('{{V}}', V).replace('{{PROJECTS}}', projectsBlock));
+await writeFile('README.md', tpl.replaceAll('{{V}}', V).replace('{{PROJECTS}}', projectsBlock).replace('{{LANGUAGES}}', languagesBlock));
 
 console.log(
   `Wrote dist/ (${sync}): ${stats.contributions} contributions, ${stats.commits} commits, streak ${stats.current}d, ${repos.length} repos.`
