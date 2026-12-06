@@ -96,21 +96,25 @@ if (portraits.length) {
 
 // README.md is rendered from README.tpl.md: cache-busting version + project cards linked to their repos
 const V = Date.now().toString(36);
-const RAW = `https://raw.githubusercontent.com/${USER}/${USER}/output`;
+// Every run's images also go to output/v/<V>/: a brand-new path is never served stale by
+// raw.githubusercontent.com's 5-minute cache or GitHub's image proxy, so all pieces always match.
+const RAW = `https://raw.githubusercontent.com/${USER}/${USER}/output/v/${V}`;
+await mkdir(`dist/v/${V}`, { recursive: true });
+for (const f of (await readdir('dist')).filter((f) => f.endsWith('.svg'))) await copyFile(`dist/${f}`, `dist/v/${V}/${f}`);
 const attr = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const rows = [];
 for (let i = 0; i < order.length; i += 2) {
   rows.push(order.slice(i, i + 2).map((p, k) =>
-    `<a href="https://github.com/${USER}/${p.repo}" title="${attr(`${p.repo} — ${p.desc}${p.lang ? ` · ${p.lang}` : ''} · click to open the repo`)}"><img src="${RAW}/project-${i + k + 1}.svg?v=${V}" width="49.5%" align="top" alt="${attr(`${p.repo} — ${p.desc}`)}" title="${attr(`${p.repo} — ${p.desc}${p.lang ? ` · ${p.lang}` : ''} · click to open the repo`)}" /></a>`).join(''));
+    `<a href="https://github.com/${USER}/${p.repo}" title="${attr(`${p.repo} — ${p.desc}${p.lang ? ` · ${p.lang}` : ''} · click to open the repo`)}"><img src="${RAW}/project-${i + k + 1}.svg" width="49.5%" align="top" alt="${attr(`${p.repo} — ${p.desc}`)}" title="${attr(`${p.repo} — ${p.desc}${p.lang ? ` · ${p.lang}` : ''} · click to open the repo`)}" /></a>`).join(''));
 }
 const projectsBlock = `<!-- Featured projects: header + one linked card per image, reshuffled on every run. Keep each row on ONE line. -->
 <p align="center">
-<a href="https://github.com/${USER}?tab=repositories"><img src="${RAW}/projects.svg?v=${V}" width="99%" align="top" alt="Featured projects" /></a><br>${rows.join('<br>')}
+<a href="https://github.com/${USER}?tab=repositories"><img src="${RAW}/projects.svg" width="99%" align="top" alt="Featured projects" /></a><br>${rows.join('<br>')}
 </p>`;
 const lrows = [];
 for (let i = 0; i < langSlots.length; i += 2) {
   lrows.push(langSlots.slice(i, i + 2).map((l, k) => {
-    const img = (t) => `<img src="${RAW}/lang-${i + k + 1}.svg?v=${V}" width="49.5%" align="top" alt="${attr(l ? `${l.name} ${langPct(l)}%` : '')}"${t ? ` title="${attr(t)}"` : ''} />`;
+    const img = (t) => `<img src="${RAW}/lang-${i + k + 1}.svg" width="49.5%" align="top" alt="${attr(l ? `${l.name} ${langPct(l)}%` : '')}"${t ? ` title="${attr(t)}"` : ''} />`;
     if (!l) return img('');
     const tip = `${l.name} — ${langPct(l)}% of my code · ${langSize(l.size)} across ${l.repos} repo${l.repos > 1 ? 's' : ''} · click to see them`;
     return `<a href="https://github.com/${USER}?tab=repositories&amp;language=${encodeURIComponent(l.name.toLowerCase())}" title="${attr(tip)}">${img(tip)}</a>`;
@@ -118,10 +122,10 @@ for (let i = 0; i < langSlots.length; i += 2) {
 }
 const languagesBlock = `<!-- Language stack: header + one piece per language (hover = details, click = repos in that language). Keep rows on ONE line. -->
 <p align="center">
-<img src="${RAW}/language-stack.svg?v=${V}" width="99%" align="top" alt="Language stack measured from the code in my repositories" title="Language stack — measured from the bytes of code in my repos, updated every 30 minutes" /><br>${lrows.join('<br>')}
+<img src="${RAW}/language-stack.svg" width="99%" align="top" alt="Language stack measured from the code in my repositories" title="Language stack — measured from the bytes of code in my repos, updated every 30 minutes" /><br>${lrows.join('<br>')}
 </p>`;
 const tpl = await readFile('README.tpl.md', 'utf8');
-await writeFile('README.md', tpl.replaceAll('{{V}}', V).replace('{{PROJECTS}}', projectsBlock).replace('{{LANGUAGES}}', languagesBlock));
+await writeFile('README.md', tpl.replaceAll('?v={{V}}', '').replaceAll(`/${USER}/output/`, `/${USER}/output/v/${V}/`).replace('{{PROJECTS}}', projectsBlock).replace('{{LANGUAGES}}', languagesBlock));
 
 console.log(
   `Wrote dist/ (${sync}): ${stats.contributions} contributions, ${stats.commits} commits, streak ${stats.current}d, ${repos.length} repos.`
