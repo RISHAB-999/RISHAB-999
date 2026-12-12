@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="252" viewBox="0 0 495 252" role="img" aria-label="Instagram_Homepage: A production-quality Flutter implementation of Instagram's Home Feed">
+  <title>Instagram_Homepage — open on GitHub</title>
+  <defs>
+    <clipPath id="pclip"><rect width="990" height="578" rx="18"/></clipPath>
+    <pattern id="pgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#FFFFFF" stroke-opacity=".035"/></pattern>
+    <pattern id="pscan" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#000" fill-opacity=".22"/></pattern>
+    <linearGradient id="psw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9CDD4" stop-opacity="0"/><stop offset=".5" stop-color="#C9CDD4" stop-opacity=".07"/><stop offset="1" stop-color="#C9CDD4" stop-opacity="0"/></linearGradient>
+    <radialGradient id="pg0" cx="80" cy="0" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9CDD4" stop-opacity="0.14"/><stop offset="1" stop-color="#C9CDD4" stop-opacity="0"/></radialGradient><radialGradient id="pg1" cx="920" cy="578" r="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FA0B6" stop-opacity="0.14"/><stop offset="1" stop-color="#8FA0B6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .p-brk{fill:none;stroke:#C9CDD4;stroke-width:1.6;stroke-opacity:.9}
+    .p-ticks line{stroke:#575046;stroke-width:1}
+    .p-sw{animation:pSw 7s linear infinite}
+    @keyframes pSw{from{transform:translateX(-400px)}to{transform:translateX(1390px)}}
+    .p-glow{animation:pDrift 7s ease-in-out infinite}
+    @keyframes pDrift{0%,100%{transform:translate(0,0)}25%{transform:translate(70px,18px)}50%{transform:translate(20px,40px)}75%{transform:translate(-60px,12px)}}
+    .p-led{animation:pLed 1.6s ease-in-out infinite}
+    @keyframes pLed{50%{opacity:.25}}
+    
+    .code{font:600 10.5px 'Geist Mono','JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;fill:#C9CDD4;letter-spacing:.14em}
+    .code2{font:600 10.5px 'Geist Mono','JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;fill:#948B7C;letter-spacing:.12em}
+    .ptitle{font:700 22px 'Space Grotesk','Segoe UI',system-ui,-apple-system,sans-serif;fill:#F5F0E6}
+    .desc{font:400 13.5px Geist,'Segoe UI',system-ui,-apple-system,sans-serif;fill:#ADA494}
+    .stack{font:500 11.5px 'Geist Mono','JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;fill:#DCD4C4}
+    .meta{font:500 10.5px 'Geist Mono','JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;fill:#948B7C;letter-spacing:.08em}
+    .link{font:600 11px 'Geist Mono','JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;fill:#D8B47C}
+    .cb{fill:none;stroke:#575046;stroke-width:1}
+    .ar{animation:ar 1.4s ease-in-out infinite}
+    @keyframes ar{50%{transform:translateX(3px)}}
+  </style>
+  <g transform="translate(-495 -326)">
+    <g clip-path="url(#pclip)">
+      <rect width="990" height="578" fill="#09090B"/>
+      <rect x="-120" y="-60" width="1230" height="698" fill="url(#pg0)" class="p-glow" style="animation-delay:-0s"/><rect x="-120" y="-60" width="1230" height="698" fill="url(#pg1)" class="p-glow" style="animation-delay:-3.5s"/>
+      <rect width="990" height="578" fill="url(#pgrid)"/>
+      <rect class="p-sw" width="400" height="578" fill="url(#psw)"/>
+      <rect width="990" height="578" fill="url(#pscan)"/>
+      <g class="p-ticks"><line x1="500" y1="570" x2="500" y2="567"/><line x1="520" y1="570" x2="520" y2="567"/><line x1="540" y1="570" x2="540" y2="563"/><line x1="560" y1="570" x2="560" y2="567"/><line x1="580" y1="570" x2="580" y2="567"/><line x1="600" y1="570" x2="600" y2="567"/><line x1="620" y1="570" x2="620" y2="567"/><line x1="640" y1="570" x2="640" y2="563"/><line x1="660" y1="570" x2="660" y2="567"/><line x1="680" y1="570" x2="680" y2="567"/><line x1="700" y1="570" x2="700" y2="567"/><line x1="720" y1="570" x2="720" y2="567"/><line x1="740" y1="570" x2="740" y2="563"/><line x1="760" y1="570" x2="760" y2="567"/><line x1="780" y1="570" x2="780" y2="567"/><line x1="800" y1="570" x2="800" y2="567"/><line x1="820" y1="570" x2="820" y2="567"/><line x1="840" y1="570" x2="840" y2="563"/><line x1="860" y1="570" x2="860" y2="567"/><line x1="880" y1="570" x2="880" y2="567"/><line x1="900" y1="570" x2="900" y2="567"/><line x1="920" y1="570" x2="920" y2="567"/><line x1="940" y1="570" x2="940" y2="563"/></g>
+    </g>
+    <rect x=".75" y=".75" width="988.5" height="576.5" rx="18" fill="none" stroke="#C9CDD4" stroke-opacity=".5" stroke-width="1.5"/>
+    <path class="p-brk" d="M10 24V10H24 M966 10H980V24 M980 554V568H966 M24 568H10V554"/>
+  </g>
+  
+  <rect x="10" y="10" width="449" height="206" rx="12" fill="#131317" fill-opacity=".9" stroke="#2A2620"/>
+  <rect x="10" y="10" width="3" height="206" rx="1.5" fill="#C9CDD4"/>
+  <path class="cb" d="M15 23V15H23 M446 15H454V23 M454 203V211H446 M23 211H15V203"/>
+  <text x="32" y="40" class="code">REPO // 04</text>
+  <circle cx="349" cy="36" r="4" fill="#C9CDD4"/>
+  <text x="359" y="40" class="code2">DART</text>
+  <text x="32" y="72" class="ptitle">Instagram_Homepage</text>
+  <text x="32" y="102" class="desc"><tspan x="32" dy="0">A production-quality Flutter implementation of Instagram's Home</tspan><tspan x="32" dy="20">Feed</tspan></text>
+  <text x="32" y="172" class="stack">Flutter · Dart</text>
+  <line x1="32" y1="184" x2="437" y2="184" stroke="#2A2620" stroke-dasharray="2 4"/>
+  <text x="32" y="203" class="meta">★ 0   FORKS 0   PUSHED 9MO AGO</text>
+  <text x="425" y="203" text-anchor="end" class="link">OPEN REPO</text>
+  <g class="ar"><path d="M432 195 l7 4 l-7 4" fill="none" stroke="#D8B47C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

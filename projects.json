@@ -1,0 +1,42 @@
+[
+  {
+    "repo": "Therapiques",
+    "stack": "React · WebRTC · Node.js",
+    "desc": "A modern full-stack mental health platform featuring doctor appointment booking, real-time WebRTC video consultations, live chat, interactive psychology bookstore & library, AI assistant, and Razorpay/Stripe payments.",
+    "lang": "JavaScript",
+    "color": "#D8B47C",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-11-08T20:39:56Z"
+  },
+  {
+    "repo": "page-pulse",
+    "stack": "React 19 · Express · Cheerio",
+    "desc": "Page Pulse — A real-time web URL auditing and diagnostic engine built with React 19, Vite, Tailwind CSS, Node.js, Express, and Cheerio. Features 0–100 SEO health scoring, SPA framework detection, image accessibility scanning, and exportable reports. Built for the Digital Heroes SDE Assessment.",
+    "lang": "JavaScript",
+    "color": "#D8B47C",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-07-24T21:25:19Z"
+  },
+  {
+    "repo": "Portfolio",
+    "stack": "React · Vite · Framer Motion",
+    "desc": "Interactive pixel-art retro 3D & 2D developer portfolio built with React, Vite, TailwindCSS, & Framer Motion. Features custom cursor tracking, dynamic typewriter role animation, interactive audio, and smooth page transitions.",
+    "lang": "JavaScript",
+    "color": "#D8B47C",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-06T16:51:34Z"
+  },
+  {
+    "repo": "Instagram_Homepage",
+    "stack": "Flutter · Dart",
+    "desc": "A production-quality Flutter implementation of Instagram's Home Feed",
+    "lang": "Dart",
+    "color": "#C9CDD4",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-03-15T13:44:37Z"
+  }
+]
