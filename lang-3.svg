@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="64" viewBox="0 0 495 64" role="img" aria-label="CSS 3.3%">
+  <title>CSS: 3.3% · 133 KB · 9 repos</title>
+  <defs>
+    <clipPath id="pclip"><rect width="990" height="416" rx="18"/></clipPath>
+    <pattern id="pgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#FFFFFF" stroke-opacity=".035"/></pattern>
+    <pattern id="pscan" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#000" fill-opacity=".22"/></pattern>
+    <linearGradient id="psw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4DDB0" stop-opacity="0"/><stop offset=".5" stop-color="#F4DDB0" stop-opacity=".07"/><stop offset="1" stop-color="#F4DDB0" stop-opacity="0"/></linearGradient>
+    <radialGradient id="pg0" cx="60" cy="0" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FA0B6" stop-opacity="0.16"/><stop offset="1" stop-color="#8FA0B6" stop-opacity="0"/></radialGradient><radialGradient id="pg1" cx="960" cy="416" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9CDD4" stop-opacity="0.14"/><stop offset="1" stop-color="#C9CDD4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .p-brk{fill:none;stroke:#F4DDB0;stroke-width:1.6;stroke-opacity:.9}
+    .p-ticks line{stroke:#575046;stroke-width:1}
+    .p-sw{animation:pSw 7s linear infinite}
+    @keyframes pSw{from{transform:translateX(-400px)}to{transform:translateX(1390px)}}
+    .p-glow{animation:pDrift 7s ease-in-out infinite}
+    @keyframes pDrift{0%,100%{transform:translate(0,0)}25%{transform:translate(70px,18px)}50%{transform:translate(20px,40px)}75%{transform:translate(-60px,12px)}}
+    .p-led{animation:pLed 1.6s ease-in-out infinite}
+    @keyframes pLed{50%{opacity:.25}}
+    
+    .name{font:600 15px 'Space Grotesk','Segoe UI',system-ui,-apple-system,sans-serif;fill:#F5F0E6}
+    .pct{font:700 13px 'Geist Mono','JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace}
+    .meta{font:500 10px 'Geist Mono','JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;fill:#575046;letter-spacing:.1em}
+    .blk{animation:on .2s ease-out both}
+    @keyframes on{from{opacity:0}to{opacity:1}}
+  </style>
+  <g transform="translate(0 -240)">
+    <g clip-path="url(#pclip)">
+      <rect width="990" height="416" fill="#09090B"/>
+      <rect x="-120" y="-60" width="1230" height="536" fill="url(#pg0)" class="p-glow" style="animation-delay:-0s"/><rect x="-120" y="-60" width="1230" height="536" fill="url(#pg1)" class="p-glow" style="animation-delay:-3.5s"/>
+      <rect width="990" height="416" fill="url(#pgrid)"/>
+      <rect class="p-sw" width="400" height="416" fill="url(#psw)"/>
+      <rect width="990" height="416" fill="url(#pscan)"/>
+      <g class="p-ticks"><line x1="40" y1="408" x2="40" y2="401"/><line x1="60" y1="408" x2="60" y2="405"/><line x1="80" y1="408" x2="80" y2="405"/><line x1="100" y1="408" x2="100" y2="405"/><line x1="120" y1="408" x2="120" y2="405"/><line x1="140" y1="408" x2="140" y2="401"/><line x1="160" y1="408" x2="160" y2="405"/><line x1="180" y1="408" x2="180" y2="405"/><line x1="200" y1="408" x2="200" y2="405"/><line x1="220" y1="408" x2="220" y2="405"/><line x1="240" y1="408" x2="240" y2="401"/><line x1="260" y1="408" x2="260" y2="405"/><line x1="280" y1="408" x2="280" y2="405"/><line x1="300" y1="408" x2="300" y2="405"/><line x1="320" y1="408" x2="320" y2="405"/><line x1="340" y1="408" x2="340" y2="401"/><line x1="360" y1="408" x2="360" y2="405"/><line x1="380" y1="408" x2="380" y2="405"/><line x1="400" y1="408" x2="400" y2="405"/><line x1="420" y1="408" x2="420" y2="405"/><line x1="440" y1="408" x2="440" y2="401"/><line x1="460" y1="408" x2="460" y2="405"/><line x1="480" y1="408" x2="480" y2="405"/></g>
+    </g>
+    <rect x=".75" y=".75" width="988.5" height="414.5" rx="18" fill="none" stroke="#F4DDB0" stroke-opacity=".5" stroke-width="1.5"/>
+    <path class="p-brk" d="M10 24V10H24 M966 10H980V24 M980 392V406H966 M24 406H10V392"/>
+  </g>
+  
+  <rect x="36" y="10" width="6" height="6" fill="#8FA0B6"/>
+  <text x="50" y="17" class="name">CSS</text>
+  <text x="475" y="17" text-anchor="end" class="pct" fill="#8FA0B6">3.3%</text>
+  <text x="417" y="17" text-anchor="end" class="meta">133 KB · 9 REPOS</text>
+  <rect x="36.0" y="36" width="9.3" height="10" rx="1.5" fill="#8FA0B6" class="blk" style="animation-delay:0.66s"/><rect x="48.3" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="60.6" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="72.8" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="85.1" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="97.4" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="109.7" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="121.9" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="134.2" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="146.5" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="158.8" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="171.1" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="183.3" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="195.6" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="207.9" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="220.2" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="232.4" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="244.7" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="257.0" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="269.3" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="281.6" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="293.8" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="306.1" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="318.4" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="330.7" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="342.9" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="355.2" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="367.5" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="379.8" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="392.1" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="404.3" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="416.6" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="428.9" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="441.2" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="453.4" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/><rect x="465.7" y="36" width="9.3" height="10" rx="1.5" fill="#1C1A18"/>
+</svg>
